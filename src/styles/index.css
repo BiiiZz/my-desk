@@ -1,0 +1,141 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: var(--font-system);
+  color: var(--text-primary);
+  background: #111;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* 窗口开/关动画 */
+@keyframes winOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes winClose {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.win-open {
+  animation: winOpen 0.22s var(--ease-macos);
+}
+.win-closing {
+  animation: winClose 0.18s ease forwards;
+}
+
+/* 开机进度条 */
+@keyframes bootFill {
+  to {
+    width: 100%;
+  }
+}
+
+/* Dock 弹跳 */
+@keyframes dockBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+}
+.dock-bounce {
+  animation: dockBounce 0.5s ease;
+}
+
+/* Markdown 阅读排版 */
+.markdown-body {
+  line-height: 1.75;
+  font-size: 14px;
+  color: #333;
+}
+.markdown-body h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 4px;
+}
+.markdown-body h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 22px 0 8px;
+}
+.markdown-body h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+.markdown-body p {
+  margin: 0 0 12px;
+}
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+.markdown-body li {
+  margin-bottom: 4px;
+}
+.markdown-body blockquote {
+  border-left: 3px solid #e0e0e0;
+  margin: 0 0 12px;
+  padding-left: 14px;
+  color: #666;
+}
+.markdown-body code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.markdown-body pre {
+  background: #f5f5f5;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow: auto;
+  margin: 0 0 12px;
+}
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+}
+.markdown-body a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+.markdown-body hr {
+  border: none;
+  border-top: 0.5px solid var(--separator);
+  margin: 18px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.05s !important;
+  }
+}

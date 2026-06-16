@@ -1,0 +1,48 @@
+/* macOS 设计变量 —— 严格参照 macOS_UI_设计速查表.md */
+:root {
+  --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+    'SF Pro Display', 'Helvetica Neue', 'PingFang SC', 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* 强调色 */
+  --accent-blue: #007aff;
+
+  /* 浅色表面 */
+  --bg-window: #f6f6f6;
+  --bg-window-content: #ffffff;
+  --text-primary: rgba(0, 0, 0, 0.85);
+  --text-secondary: rgba(0, 0, 0, 0.5);
+  --separator: rgba(0, 0, 0, 0.1);
+
+  /* 红绿灯 */
+  --tl-close: #ff5f57;
+  --tl-min: #febc2e;
+  --tl-zoom: #28c840;
+  --tl-inactive: #dcdcdc;
+
+  /* 尺寸 */
+  --menubar-h: 28px;
+
+  /* 缓动 */
+  --ease-macos: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 兜底壁纸（你提供图片前用渐变占位） */
+  --wallpaper-fallback: radial-gradient(
+      1200px 800px at 20% 10%,
+      #6a5acd 0%,
+      transparent 55%
+    ),
+    radial-gradient(1000px 900px at 85% 20%, #4f8edc 0%, transparent 55%),
+    radial-gradient(1100px 1000px at 60% 95%, #e0719c 0%, transparent 55%),
+    linear-gradient(160deg, #3b2e74 0%, #2b4d8a 45%, #8a3b66 100%);
+}
+
+/* 毛玻璃材质 */
+.vibrancy {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+.vibrancy-strong {
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+}
